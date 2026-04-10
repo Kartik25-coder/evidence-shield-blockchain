@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify evidence integrity by comparing file hash against blockchain records.">
+  <title>Verify Evidence | Evidence Protection System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+  <style>
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 24px;
+      background: rgba(99,102,241,0.06);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all var(--transition-fast);
+    }
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: white;
+      box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">🔒</div>
+          <div>
+            <h2>Evidence Shield</h2>
+            <small>Blockchain Verified</small>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span> Dashboard
+          </a>
+          <a href="upload.html" class="nav-link" data-role="investigator">
+            <span class="nav-icon">⬆️</span> Upload Evidence
+          </a>
+          <a href="verify.html" class="nav-link active">
+            <span class="nav-icon">🔍</span> Verify Evidence
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Administration</div>
+          <a href="users.html" class="nav-link" data-role="admin">
+            <span class="nav-icon">👥</span> Users
+          </a>
+          <a href="audit.html" class="nav-link" data-role="investigator">
+            <span class="nav-icon">📋</span> Audit Trail
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">admin</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-block" style="margin-top:8px;font-size:13px;color:var(--status-error);">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+      <div class="page-header">
+        <div>
+          <h1>🔍 Verify Evidence</h1>
+          <p class="page-description">Check evidence integrity against blockchain records</p>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:800px;">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="fileTab">📄 Verify by File</button>
+          <button class="tab-btn" data-tab="hashTab">#️⃣ Verify by Hash</button>
+        </div>
+
+        <!-- Tab: Verify by File -->
+        <div class="tab-panel active" id="fileTab">
+          <p class="text-secondary mb-4" style="font-size:14px;">
+            Upload the evidence file you want to verify. The system will compute its SHA-256 hash and check it against the blockchain record.
+          </p>
+
+          <div class="upload-zone" id="verifyZone">
+            <input type="file" id="verifyInput">
+            <div class="upload-icon">🔍</div>
+            <h3>Drop file to verify</h3>
+            <p>or <span class="browse-link">browse files</span> from your computer</p>
+          </div>
+
+          <div id="verifyFilePreview"></div>
+
+          <button id="verifyBtn" class="btn btn-success btn-block" style="margin-top:20px; padding:14px;" disabled>
+            🔍 Verify Evidence
+          </button>
+        </div>
+
+        <!-- Tab: Verify by Hash -->
+        <div class="tab-panel" id="hashTab">
+          <p class="text-secondary mb-4" style="font-size:14px;">
+            Enter the SHA-256 hash string to check if it's registered on the blockchain.
+          </p>
+
+          <div class="form-group">
+            <label for="hashInput">SHA-256 Hash</label>
+            <input type="text" id="hashInput" class="form-control text-mono" 
+              placeholder="Enter 64-character SHA-256 hash..." 
+              maxlength="64"
+              style="font-size:13px;">
+          </div>
+
+          <button id="verifyHashBtn" class="btn btn-success btn-block" style="padding:14px;">
+            🔍 Verify Hash
+          </button>
+        </div>
+
+        <!-- Verification Result -->
+        <div id="verifyResult"></div>
+      </div>
+
+      <!-- Info Card -->
+      <div class="card" style="margin-top:24px; max-width:800px;">
+        <h3 style="margin-bottom:16px;">ℹ️ How Verification Works</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div style="padding:16px; background:var(--status-success-bg); border-radius:var(--radius-sm); border:1px solid rgba(16,185,129,0.2);">
+            <h4 style="color:var(--status-success); font-size:14px; margin-bottom:8px;">✅ Verified</h4>
+            <p class="text-muted" style="font-size:13px;">The file hash matches the blockchain record. Evidence integrity is confirmed — the file has not been tampered with.</p>
+          </div>
+          <div style="padding:16px; background:var(--status-error-bg); border-radius:var(--radius-sm); border:1px solid rgba(239,68,68,0.2);">
+            <h4 style="color:var(--status-error); font-size:14px; margin-bottom:8px;">❌ Tampered / Not Found</h4>
+            <p class="text-muted" style="font-size:13px;">The file hash does not match any blockchain record. The evidence may have been tampered with or was never registered.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/verify.js"></script>
+</body>
+</html>

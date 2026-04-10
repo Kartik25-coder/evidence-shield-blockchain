@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Audit Trail - View complete activity logs for evidence uploads, verifications, and access events.">
+  <title>Audit Trail | Evidence Protection System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">🔒</div>
+          <div>
+            <h2>Evidence Shield</h2>
+            <small>Blockchain Verified</small>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span> Dashboard
+          </a>
+          <a href="upload.html" class="nav-link" data-role="investigator">
+            <span class="nav-icon">⬆️</span> Upload Evidence
+          </a>
+          <a href="verify.html" class="nav-link">
+            <span class="nav-icon">🔍</span> Verify Evidence
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Administration</div>
+          <a href="users.html" class="nav-link" data-role="admin">
+            <span class="nav-icon">👥</span> Users
+          </a>
+          <a href="audit.html" class="nav-link active" data-role="investigator">
+            <span class="nav-icon">📋</span> Audit Trail
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">admin</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-block" style="margin-top:8px;font-size:13px;color:var(--status-error);">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+      <div class="page-header">
+        <div>
+          <h1>📋 Audit Trail</h1>
+          <p class="page-description">Complete activity log of all system actions</p>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="search-input">
+          <span class="search-icon">🔎</span>
+          <input type="text" placeholder="Search audit logs..." id="searchInput" disabled>
+        </div>
+        <select class="filter-select" id="actionFilter" onchange="filterAuditLogs()">
+          <option value="">All Actions</option>
+          <option value="LOGIN">Login</option>
+          <option value="UPLOAD">Upload</option>
+          <option value="VERIFICATION_SUCCESS">Verification Success</option>
+          <option value="VERIFICATION_FAILED">Verification Failed</option>
+          <option value="ACCESS">Access</option>
+          <option value="DOWNLOAD">Download</option>
+          <option value="USER_CREATE">User Created</option>
+        </select>
+      </div>
+
+      <!-- Audit Table -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Action</th>
+                <th>User</th>
+                <th>Details</th>
+                <th>Evidence</th>
+                <th>IP Address</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody">
+              <tr>
+                <td colspan="6" style="text-align:center;padding:40px;">
+                  <div class="skeleton skeleton-card"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="auditPagination"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/audit.js"></script>
+</body>
+</html>

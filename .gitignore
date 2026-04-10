@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment files / secrets
+.env
+backend/.env
+
+# Runtime data
+backend/uploads/
+
+# Build and cache artifacts
+backend/artifacts/
+backend/cache/
+
+# Logs
+*.log
+backend/*.log

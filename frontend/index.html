@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Evidence Protection System - Secure, blockchain-verified digital evidence management for law enforcement and legal authorities.">
+  <title>Login | Evidence Protection System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo">
+        <div class="logo-icon">🔒</div>
+        <h1>Evidence Protection</h1>
+        <p class="subtitle">Blockchain-Verified Evidence Management</p>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="form-control" placeholder="Enter your username" required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+        </div>
+
+        <div id="errorMsg" style="display:none; background:var(--status-error-bg); color:var(--status-error); padding:10px 14px; border-radius:var(--radius-sm); font-size:13px; margin-bottom:16px; border:1px solid rgba(239,68,68,0.2);">
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-block" style="padding:14px;">
+          🔐 Sign In
+        </button>
+      </form>
+
+      <div style="text-align:center; margin-top:14px;">
+        <p class="text-muted" style="font-size:13px;">
+          No account? <a href="/signup.html" style="font-weight:600;">Create one</a>
+        </p>
+      </div>
+
+      <div style="text-align:center; margin-top:24px; padding-top:20px; border-top:1px solid var(--border-color);">
+        <p class="text-muted" style="font-size:12px;">
+          Secured by Blockchain Technology<br>
+          <span style="color:var(--accent-cyan);">SHA-256 • Ethereum • Immutable Audit Trail</span>
+        </p>
+      </div>
+
+      <div style="text-align:center; margin-top:16px;">
+        <p class="text-muted" style="font-size:11px;">
+          Demo Credentials:<br>
+          Admin: <strong>admin</strong> / <strong>admin123</strong><br>
+          Investigator: <strong>investigator1</strong> / <strong>invest123</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

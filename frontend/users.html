@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="User management - Create verify-only users and review active accounts.">
+  <title>Users | Evidence Protection System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">🔒</div>
+          <div>
+            <h2>Evidence Shield</h2>
+            <small>Blockchain Verified</small>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span> Dashboard
+          </a>
+          <a href="upload.html" class="nav-link" data-role="investigator">
+            <span class="nav-icon">⬆️</span> Upload Evidence
+          </a>
+          <a href="verify.html" class="nav-link">
+            <span class="nav-icon">🔍</span> Verify Evidence
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Administration</div>
+          <a href="users.html" class="nav-link active" data-role="admin">
+            <span class="nav-icon">👥</span> Users
+          </a>
+          <a href="audit.html" class="nav-link" data-role="investigator">
+            <span class="nav-icon">📋</span> Audit Trail
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">admin</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-block" style="margin-top:8px;font-size:13px;color:var(--status-error);">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+      <div class="page-header">
+        <div>
+          <h1>👥 Users</h1>
+          <p class="page-description">Create accounts that can verify evidence but cannot upload files</p>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:780px; margin-bottom:24px;">
+        <h3 style="margin-bottom:14px;">➕ Create Verify-Only User</h3>
+        <p class="text-secondary" style="font-size:13px; margin-bottom:16px;">New users created here are assigned the viewer role. Viewer accounts can verify evidence and view dashboard data, but cannot upload evidence.</p>
+
+        <form id="createUserForm">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="newUsername">Username *</label>
+              <input type="text" id="newUsername" class="form-control" minlength="3" maxlength="30" required>
+            </div>
+            <div class="form-group">
+              <label for="newEmail">Email *</label>
+              <input type="email" id="newEmail" class="form-control" required>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr auto; gap:16px; align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="newPassword">Password *</label>
+              <input type="password" id="newPassword" class="form-control" minlength="6" required>
+            </div>
+            <button type="submit" id="createUserBtn" class="btn btn-primary">Create User</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Registered Users</h3>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr>
+                <td colspan="6" style="text-align:center;padding:40px;">
+                  <div class="skeleton skeleton-card"></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>
